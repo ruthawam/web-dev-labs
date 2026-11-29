@@ -1,10 +1,10 @@
-<!-- Ruth Awam - Lab 10 -->
+// Ruth Awam - Lab 11
 
 if (localStorage.getItem("theme") === "dark") {
     document.body.classList.add("dark");
 }
 
-const name = "Ruth";
+const name = "Ada";
 let labsCompleted = 6;
 let isEnrolled = true;
 
@@ -21,18 +21,20 @@ themeBtn.addEventListener("click", function() {
     localStorage.setItem("theme", isDark ? "dark" : "light");
 });
 
-const goals = [
+const goals: string[] = [
 "This term, I want to learn how to build beautiful user interfaces.",
 "This term, I want to learn how to build a landing page.",
-"This term, I want to gain proficient HTML & CSS skills."];
+"This term, I want to gain proficient HTML & CSS skills."
+];
 
-const goalsList = document.querySelector("#goals-list");
+const goalsList = document.querySelector("#goals-list")!;
 
-goals.forEach(function(goal) {
+goals.forEach(function(goal: string) {
     const item = document.createElement("li");
     item.textContent = goal;
     goalsList.appendChild(item);
 });
+
 
 const likeMessage = document.querySelector("#like-message");
 function updateLikeDisplay(count) {
@@ -48,12 +50,12 @@ function updateLikeDisplay(count) {
 
 const LikeCounter = {
     likes: Number(localStorage.getItem("likes")) || 0,
-    increment() {
+    increment(): void {
         this.likes = this.likes + 1;
-        localStorage.setItem("likes", this.likes);
+        localStorage.setItem("likes", this.likes.toString());
         this.render();
     },
-    render() {
+    render(): void {
         likeCount.textContent = `${this.likes} likes`;
     }
 };
@@ -85,6 +87,12 @@ showGreeting();
 const factBtn = document.querySelector("#fact-btn");
 const factDisplay = document.querySelector("#fact-display");
 
+interface CatFact {
+    fact: string;
+    length: number;
+}
+
+
 async function loadFact() {
     factDisplay.textContent = "Loading...";
 try {
@@ -92,7 +100,7 @@ try {
     if (!response.ok) {
         throw new Error("Server responded with an error");
     }
-    const data = await response.json();
+    const data = await response.json() as CatFact;
     factDisplay.textContent = data.fact;
 } catch (error) {
     factDisplay.textContent = "Couldn't load a fact right now. Try again.";
