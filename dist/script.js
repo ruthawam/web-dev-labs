@@ -2,7 +2,7 @@
 // Ruth Awam - Lab 12
 function applyStoredTheme() {
     if (getStoredTheme() === "dark") {
-        document.body.classList.add("dark-mode");
+        document.body.classList.add("dark");
     }
 }
 const name = "Ada";
@@ -140,3 +140,21 @@ console.log(formatLikes("7")); // "7 likes"
 function getStoredTheme() {
     return localStorage.getItem("theme") === "dark" ? "dark" : "light";
 }
+applyStoredTheme();
+function demoPartialLocation() {
+    const empty = {};
+    console.log("PartialLocation with no properties at all is valid:", empty);
+}
+function demoFixedLocation() {
+    const fixed = {
+        latitude: 41.88,
+        longitude: -87.63,
+        accuracy: 10,
+    };
+    console.log("FixedLocation value (readonly):", fixed.latitude, fixed.longitude, fixed.accuracy);
+    // uncomment the line below, then run npx tsc, to produce your
+    // required screenshot:
+    // fixed.latitude = 50;
+}
+demoPartialLocation();
+demoFixedLocation();

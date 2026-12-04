@@ -10,7 +10,7 @@ h1 {
 color: #ffffff;
 }
 h2 {
-color: #A100FF
+color: #A100FF;
 }
 * {
 box-sizing: border-box;
@@ -108,6 +108,6 @@ nav { display: flex; flex-direction: column; }
 }
 
 body.dark {
-    background-color: #111827
+    background-color: #4f6594;
     color: #f1f5f9;
 }

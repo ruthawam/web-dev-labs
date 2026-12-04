@@ -2,7 +2,7 @@
 
 function applyStoredTheme() {
     if (getStoredTheme() === "dark") {
-        document.body.classList.add("dark-mode");
+        document.body.classList.add("dark");
     }
 }
 
@@ -180,3 +180,35 @@ type Theme = "light" | "dark";
 function getStoredTheme(): Theme {
     return localStorage.getItem("theme") === "dark" ? "dark" : "light";
 }
+
+applyStoredTheme();
+
+type PartialLocation = Partial<UserLocation>;
+type FixedLocation = Readonly<Required<UserLocation>>;
+
+function demoPartialLocation(): void {
+    const empty: PartialLocation = {};
+    console.log("PartialLocation with no properties at all is valid:", empty);
+}
+
+function demoFixedLocation(): void {
+    const fixed: FixedLocation = {
+        latitude: 41.88,
+        longitude: -87.63,
+        accuracy: 10,
+    };
+
+    console.log(
+        "FixedLocation value (readonly):"
+        fixed.latitude,
+        fixed.longitude
+        fixed.accuracy
+    );
+
+    // uncomment the line below, then run npx tsc, to produce your
+    // required screenshot:
+    // fixed.latitude = 50;
+}
+
+demoPartialLocation();
+demoFixedLocation();
