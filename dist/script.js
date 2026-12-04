@@ -1,7 +1,9 @@
 "use strict";
-// Ruth Awam - Lab 11
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
+// Ruth Awam - Lab 12
+function applyStoredTheme() {
+    if (getStoredTheme() === "dark") {
+        document.body.classList.add("dark-mode");
+    }
 }
 const name = "Ada";
 let labsCompleted = 6;
@@ -52,9 +54,14 @@ const LikeCounter = {
     }
 };
 LikeCounter.render(); // show the saved count immediately on load
-likeBtn.addEventListener("click", function () {
-    LikeCounter.increment();
-});
+if (likeBtn && likeCount) {
+    likeBtn.addEventListener("click", function () {
+        LikeCounter.increment();
+    });
+}
+else {
+    console.warn("Like button or count element missing from the page");
+}
 function getGreetingAfterDelay() {
     return new Promise(function (resolve) {
         setTimeout(function () {
@@ -96,12 +103,40 @@ locationBtn.addEventListener("click", function () {
         return;
     }
     navigator.geolocation.getCurrentPosition(function (position) {
-        const lat = position.coords.latitude.toFixed(2);
-        const lon = position.coords.longitude.toFixed(2);
-        locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+        const here = {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: position.coords.accuracy
+        };
+        locationDisplay.textContent =
+            `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
     }, function (error) {
         locationDisplay.textContent =
             "Location access was denied.";
         console.warn(error);
     });
 });
+function saveToStorage(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+function loadFromStorage(key) {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+}
+const someCatFact = { fact: "Some cats are friendly.", length: 23 };
+saveToStorage("likes1", 5);
+saveToStorage("lastFact", someCatFact);
+const savedNumber = loadFromStorage("likes1");
+const savedFact = loadFromStorage("lastFact");
+console.log(savedNumber, savedFact);
+function formatLikes(value) {
+    if (typeof value === "string") {
+        return `${parseInt(value, 10)} likes`;
+    }
+    return `${value} likes`;
+}
+console.log(formatLikes(7)); // "7 likes"
+console.log(formatLikes("7")); // "7 likes"
+function getStoredTheme() {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+}

@@ -1,7 +1,9 @@
-// Ruth Awam - Lab 11
+// Ruth Awam - Lab 12
 
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
+function applyStoredTheme() {
+    if (getStoredTheme() === "dark") {
+        document.body.classList.add("dark-mode");
+    }
 }
 
 const name = "Ada";
@@ -11,8 +13,8 @@ let isEnrolled = true;
 labsCompleted = labsCompleted + 1;
 console.log(`${name} has completed ${labsCompleted} labs.`);
 
-const likeBtn = document.querySelector("#like-btn");
-const likeCount = document.querySelector("#like-count");
+const likeBtn = document.querySelector<HTMLButtonElement>("#like-btn");
+const likeCount = document.querySelector<HTMLParagraphElement>("#like-count");
 
 const themeBtn = document.querySelector("#theme-btn");
 themeBtn.addEventListener("click", function() {
@@ -62,9 +64,13 @@ const LikeCounter = {
 
 LikeCounter.render(); // show the saved count immediately on load
 
-likeBtn.addEventListener("click", function() {
-    LikeCounter.increment();
-});
+if (likeBtn && likeCount) {
+    likeBtn.addEventListener("click", function() {
+        LikeCounter.increment();
+    });
+} else {
+    console.warn("Like button or count element missing from the page");
+}
 
 function getGreetingAfterDelay() {
     return new Promise(function(resolve) {
@@ -93,8 +99,8 @@ interface CatFact {
 }
 
 
-async function loadFact() {
-    factDisplay.textContent = "Loading...";
+async function loadFact(): Promise<void> {
+   factDisplay.textContent = "Loading...";
 try {
     const response = await fetch("https://catfact.ninja/fact");
     if (!response.ok) {
@@ -110,6 +116,11 @@ try {
 
 factBtn.addEventListener("click", loadFact);
 
+interface UserLocation {
+    latitude: number;
+    longitude: number;
+    accuracy?: number;
+}
 const locationBtn = document.querySelector("#location-btn");
 const locationDisplay = document.querySelector("#location-display");
 
@@ -121,12 +132,51 @@ locationBtn.addEventListener("click", function() {
     }
 
     navigator.geolocation.getCurrentPosition(function(position) {
-        const lat = position.coords.latitude.toFixed(2);
-        const lon = position.coords.longitude.toFixed(2);
-        locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+        const here: UserLocation = {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: position.coords.accuracy
+        };
+        locationDisplay!.textContent =
+            `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
     }, function(error) {
-        locationDisplay.textContent =
+    locationDisplay.textContent =
         "Location access was denied.";
     console.warn(error);
-    });
 });
+});
+
+function saveToStorage<T>(key: string, value: T): void {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+function loadFromStorage<T>(key: string): T | null {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+}
+
+const someCatFact: CatFact = { fact: "Some cats are friendly.", length: 23 };
+
+saveToStorage<number>("likes1", 5);
+saveToStorage<CatFact>("lastFact", someCatFact);
+
+const savedNumber = loadFromStorage<number>("likes1");
+const savedFact = loadFromStorage<CatFact>("lastFact");
+
+console.log(savedNumber, savedFact);
+
+function formatLikes(value: number | string): string {
+    if (typeof value === "string") {
+        return `${parseInt(value, 10)} likes`;
+    }
+    return `${value} likes`;
+    }
+
+console.log(formatLikes(7)); // "7 likes"
+console.log(formatLikes("7")); // "7 likes"
+
+type Theme = "light" | "dark";
+
+function getStoredTheme(): Theme {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+}
