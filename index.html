@@ -1,4 +1,4 @@
-<!-- Ruth Awam - Lab 11 -->
+<!-- Ruth Awam - Capstone Project -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +12,9 @@
     <header>
         <h1>Hello, Web!</h1>
         <p> This is a student project for Web Development at IIT</p>
-        </header>
+    
+        <p>Cart: <span id="cart-count">0</span> items</p>
+    </header>
 
         <nav id="main-nav">
             <a href= "#">Home</a>
@@ -91,8 +93,57 @@
 
        <button id="location-btn">Share my Location</button>
        <p id="location-display"></p>
+
+       <section id="products">
+    <h2>Products</h2>
+
+    <div id="controls">
+        <div>
+            <label for="category-filter">Category</label>
+            <select id="category-filter">
+                <option value="all">All categories</option>
+            </select>
+        </div>
+        <div>
+            <label for="sort-select">Sort by price</label>
+            <select id="sort-select">
+                <option value="none">Default</option>
+                <option value="low-high">Low to high</option>
+                <option value="high-low">High to low</option>
+            </select>
+        </div>
+    </div>
+
+    <p id="products-status"></p>
+    <div id="product-grid"></div>
+</section>
+
+<section id="cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p id="cart-empty">Your cart is empty.</p>
+    <p id="cart-total">Total: $0.00</p>
+</section>
+
+<section id="checkout">
+    <h2>Checkout</h2>
+    <form id="checkout-form">
+        <label for="checkout-name">Name</label>
+        <input type="text" id="checkout-name" name="checkout-name" required>
+
+        <label for="checkout-email">Email</label>
+        <input type="email" id="checkout-email" name="checkout-email" required>
+
+        <label for="checkout-address">Shipping address</label>
+        <textarea id="checkout-address" name="checkout-address" required></textarea>
+
+        <button type="submit" id="checkout-btn" disabled>Place Order</button>
+    </form>
+    <p id="checkout-message"></p>
+</section>
     
         </main>
+        
         <footer>
         <p>&copy; Ruth Awam 2026</p>
         </footer>
