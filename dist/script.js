@@ -194,6 +194,7 @@ function getCartTotals() {
 }
 // ---------- fetching (Part 1) ----------
 async function loadProducts() {
+    console.count("loadProducts");
     productsStatus.textContent = "Loading products…";
     productGrid.innerHTML = "";
     try {
@@ -251,6 +252,7 @@ categoryFilter.addEventListener("change", applyFiltersAndSort);
 sortSelect.addEventListener("change", applyFiltersAndSort);
 // ---------- rendering cards ----------
 function render(list) {
+    console.count("render (product grid)");
     productGrid.innerHTML = "";
     if (list.length === 0) {
         productsStatus.textContent = "No products match this filter.";
@@ -331,6 +333,7 @@ function decreaseQuantity(productId) {
     renderCart();
 }
 function renderCart() {
+    console.count("renderCart");
     cartItemsList.innerHTML = "";
     cart.forEach(function (item) {
         const subtotal = getPrice(item.product) * item.quantity;

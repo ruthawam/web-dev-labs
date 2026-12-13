@@ -288,6 +288,7 @@ function getCartTotals(): { count: number; total: number } {
 // ---------- fetching (Part 1) ----------
 
 async function loadProducts(): Promise<void> {
+    console.count("loadProducts");
     productsStatus.textContent = "Loading products…";
     productGrid.innerHTML = "";
     try {
@@ -352,6 +353,7 @@ sortSelect.addEventListener("change", applyFiltersAndSort);
 // ---------- rendering cards ----------
 
 function render(list: Product[]): void {
+    console.count("render (product grid)");
     productGrid.innerHTML = "";
 
     if (list.length === 0) {
@@ -444,6 +446,7 @@ function decreaseQuantity(productId: number): void {
 }
 
 function renderCart(): void {
+    console.count("renderCart");
     cartItemsList.innerHTML = "";
 
     cart.forEach(function(item) {
